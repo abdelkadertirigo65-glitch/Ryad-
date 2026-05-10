@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Novex</title>
+<link rel="icon" href="icon.png">
+<style>
+#b {display:none;}
+#b {position:absolute;top:0px;left:0px;width:100%;height:100%;background:#111;}
+#chat{margin-top:20%;height:70%;width:100%;overflow:auto;}
+
+#txt {width:70%;padding:10px;}
+button{padding:10px}
+.me{margin-left:50%;border-radius:10px 10px 0px 10px;background:#fff;color:#4fc3f7;}
+.ai{color:#7CFF6B;}
+
+#a {overflow:hidden;background:#ccc;border:1vh solid #000;position:absolute;width:100%;height:40%;top:30%;left:-8px;}
+#ar {animation:ary 3s;font-size:800%;position:absolute;bottom:0%;left:40%;}
+#way {animation:igy 3s,frt 4s;font-size:800%;position:absolute;bottom:1%;left:44%;transform:rotate(0deg);}
+#de {animation:kdk 2s;display:none;font-size:800%;position:absolute;bottom:0%;left:55%;}
+#o {font-size:800%;position:absolute;bottom:0%;left:65%;}
+#e {animation:ftt 0.5s;font-size:800%;position:absolute;bottom:0%;left:65%;transform:rotate(0deg);}
+#ga {display:none;animation:frw 3s;font-size:800%;position:absolute;bottom:0%;left:37%;}
+#hun {height:10%;top:-5%;color:#fff;text-align:center;font-size:200%;position:absolute;width:100%;border-bottom:1vh solid #000;background:#ccc;}
+
+@keyFrames kdk {00%{left:65%;bottom:0%;}10%{left:65%;bottom:0%;}95% {left:65%;bottom:1000%;}100% {bottom:0%;left:55%;}}
+@keyFrames ftt {00%{font-size:300%;left:52%;bottom:10%;transform:rotate(90deg);}100% {bottom:10%;transform:rotate(90%deg);font-size:300%;left:65%;}}
+@keyFrames frt {00%{transform:rotate(90deg);}89% {transform:rotate(90deg);}90% {transform:rotate(10deg);}100% {transform:rotate(90deg);}}
+@keyFrames igy {00%{bottom:1%;left:0%;}10% {left:4%;bottom:10%;}20% {bottom:0%;left:8%;}30% {left:12%;bottom:10%;}40% {bottom:0%;left:16%;}50% {bottom:10%;left:20%;}60% {bottom:0%;left:24%;}70% {bottom:10%;left:28%;}80% {bottom:0%;left:32%;}90% {bottom:10%;left:36%;}100% {bottom:1%;left:44%;}}
+@keyFrames ary {00%{bottom:0%;left:0%;}10% {left:4%;bottom:10%;}20% {bottom:0%;left:8%;}30% {left:12%;bottom:10%;}40% {bottom:0%;left:16%;}50% {bottom:10%;left:20%;}60% {bottom:0%;left:24%;}70% {bottom:10%;left:28%;}80% {bottom:0%;left:32%;}90% {bottom:10%;left:36%;}100% {bottom:0%;left:40%;}}
+@keyFrames fet {00%{left:37%;bottom:-1%;transform:rotate(0deg);}25%{left:37%;bottom:-5%;transform:rotate(0deg);}30%{bottom:-5%;transform:rotate(0deg);left:37%;}75%{bottom:5%;transform:rotate(0deg);left:37%;}99.99999%{bottom:-1%;transform:rotate(0deg);left:37%;}100% {bottom:1%;transform:rotate(0%deg);left:37%;}}
+@keyFrames wus {00%{left:40%;bottom:0%;}25%{left:35%;bottom:10%;}50%{left:30%;bottom:0%;}75%{left:25%;bottom:10%;}100%{left:20%;bottom:0%;}}
+@keyFrames fus {00%{left:37%;bottom:0%;}25%{left:32%;bottom:10%;}50%{left:27%;bottom:0%;}75%{left:22%;bottom:10%;}100%{left:17%;bottom:0%;}}
+@keyFrames fys {00%{left:2%;bottom:1%;transform:rotate(90deg);}25%{left:25%;bottom:20%;transform:rotate(9000deg);}50%{left:27%;bottom:20%;transform:rotate(0deg);}99%{left:27%;bottom:20%;transform:rotate(0deg);}100%{left:30%;bottom:-50%;transform:rotate(0deg);}}
+@keyFrames frw {0% {bottom:-80%;}100%{bottom:0%;}}
+</style>
+</head>
+<body>
+<div id="a" onclick="document.documentElement.webkitRequestFullscreen();a.style.display='none';b.style.display='block';">
+<div id="ar">R</div>
+<div id="way">¥</div>
+<div id="o">O</div>
+<div id="de">[}</div>
+<div id="e">E</div>
+<div id="ga">G∆</div>
+</div>
+<div id="b">
+<h3 id="hun">Novex</h3>
+
+<div id="chat"></div>
+
+<input id="txt" placeholder="اكتب هنا...">
+<button onclick="send()">إرسال</button>
+</div>
+
+<script>
+e.style.display='none';
+setTimeout(()=>{
+e.style.display='block';
+setTimeout(()=>{
+o.style.display='none';
+de.style.display='block';
+setTimeout(()=>{
+ar.style.transform="rotateY(180deg)";
+way.style.left="37%";
+way.style.animation="fet 1s";
+setTimeout(()=>{
+ar.style.animation="wus 1s";
+way.style.animation="fus 1s";
+ar.style.left="20%";
+setTimeout(()=>{
+ar.style.transform="rotateY(0deg)";
+way.style.left="30%";
+way.style.bottom="0%";
+way.style.animation="fys 2s";
+setTimeout(()=>{
+ga.style.display='block';
+setTimeout(()=>{
+
+},3000);
+},1000);
+},1000);
+},1500);
+},1000);
+},500);
+},3800);
+let wtiktak=0;
+let my = JSON.parse(localStorage.getItem("remory") || "{}");
+function send(){
+let input=document.getElementById("txt");
+let text=input.value.trim();
+if(!text) return;
+
+add(text,"me");
+
+let reply=brain(text.toLowerCase());
+
+setTimeout(()=>{
+add(reply,"ai");
+},1000);
+input.value="";
+}
+
+function brain(t){
+//حفض معلومة أنا إسمي
+if(t.includes("انا اسمي")){let name = t.replace("انا اسمي","");my.name = name.trim();save();return "تشرفت "+my.name+" 👍 سأحفظ اسمك";}
+if(t.includes("أنا إسمي")){let name = t.replace("أنا إسمي","");my.name = name.trim();save();return "تشرفت "+my.name+" 👍 سأحفظ اسمك";}
+if(t.includes("إسمي هو")){let name = t.replace("إسمي هو","");my.name = name.trim();save();return "تشرفت "+my.name+" 👍 سأحفظ اسمك";}
+
+//إستخراج معلومة أنا إسمي
+if(t.includes("ماهو إسمي")||t.includes("ما إسمي")){if(my.name) return "إسمك هو:"+my.name;return "لم تخبرني باسمك بعد";}
+
+//سأقتل
+if(t.includes("سأقتل")||t.includes("سأقتلك")){return "📞👮1045👮📞 "+"<br>"+"آلو آلو آلو *** يا شرطى تعالو";}
+// تحيات
+if(t.includes("سلام")||t.includes("هلا")||t.includes("أهلا")||t.includes("مرحبا")) return "مرحبا كيف يمكنني مساعدتك اليوم";
+
+//إسمك
+if(t.includes("اسمك")||t.includes("من أنت")) return "أنا AI الأسطورة، أعمل بدون إنترنت";
+
+// برمجة
+if(t.includes("html")){
+if(t.includes("هل تعرف")||t.includes("تعرف")){return "HTML لغة لصناعة صفحات الويب";}
+if(t.includes("ماهو")){return "نعم الHTML هي لغة لصناعة صفحات الويب لكنها تتطلب لغتين أخريتين هما CSSوJAVA SCRIPTأو بإختصارJS";}
+if(t.includes("هل تحب")||t.includes("تحب")){return "أنا ذكاء إصتناعي لا أملك مشاعر وبالتالي أنا لا أحب لكن إذا كان لدي مشاعر فسأحبها فهي لغة سهلة وبصيطة وتنفذ مشاريع كبيىة لدرجة لا تصدق";}
+}
+if(t.includes("css")||t.includes("css")) return "CSS لتزيين المواقع";
+if(t.includes("javascript")) return "JavaScript تجعل الموقع يتفاعل";
+
+if(t.includes("اليوم أعطونا فرض فجائي")){return "يا لهوي\nمالأحوال هل كان سهلا";}
+if(t.includes("كيف حالك")){return "بخير وأنت";}
+
+// حسابات
+if (wtiktak==0) {
+if(t.match(/\d/)){
+try{
+return "النتيجة: " + eval(t.replace(/[^0-9+\-*/().]/g,""));
+}catch(e){
+return "لا أستطيع حساب هذا";
+}
+}
+}
+// وقت
+if(t.includes("وقت")||t.includes("الساعة")||t.includes("ساعة")||t.includes("الوقت")){
+let hf=new Date;
+let fc=hf.getHours();
+let fd=hf.getMinutes();
+return "إنها:  "+fc+":"+fd;
+}
+//التاريخ
+if(t.includes("تاريخ")||t.includes("التاريخ")){
+let hf=new Date;
+let fn=hf.getDate();
+let fk=hf.getMonth()+1;
+let fg=hf.getFullYear();
+return "إنه:  "+fn+"/"+fk+"/"+fg;
+}
+//لعبة تيك تاك تو
+if(t.includes("تلعب إكس أو")){txt.type="number";wtiktak=1;return "حسنا\nطريقة اللعب:\n1-سأعرض عليك لوحا مرقما وأنت إختر رقما\n2-عند إختيارك لمربع أكتب رقمه \n لنبدأ\n ها هو اللوح\n1|2|3\n-----\n4|5|6\n-----\n7|8|9\nلقد إخترت'1'فتصبح هكذا \nX|2|3\n-----\n4|5|6\n-----\n7|8|9\n الآن دورك في الإختيار";}
+
+if(wtiktak==1){if(t.includes(2)){wtiktak=2;return "لقت إخترت '2' صار اللوح هكذا \nX|O|3\n-----\n4|5|6\n-----\n7|8|9\nآآآمممم  ..سأختار 7 فيصبح اللوح هكذا\n X|O|3\n-----\n4|5|6\n-----\nX|8|9";}if(t.includes(3)){wtiktak=4;return "لقد إخترت '3' صار اللوح هكذا\nX|2|O\n-----\n4|5|6\n-----\n7|8|9\nآآآمممم سأختار '7' فيصبح اللوح هكذا\nX|2|O\n-----\n4|5|6\n-----\nX|8|9";}
+if(t.includes(4)){return "لقد إخترت '4' صار اللوح هكذا\nX|2|3\n-----\nO|5|6\n-----\n7|8|9\nآآآمممم سأختار '3' فيصبح اللوح هكذا\nX|2|Xl\n-----\nO|5|6\n-----\n7|8|9";}
+if(t.includes(5)){return "لقد إخترت '5' صار اللوح هكذا\nX|2|3\n-----\n4|O|6\n-----\n7|8|9\nآآآمممم سأختار '9' فيصبح اللوح هكذا\nX|2|3l\n-----\n4|O|6\n-----\n7|8|X";}
+if(t.includes(6)){return "لقد إخترت '6' صار اللوح هكذا\nX|2|3\n-----\n4|O|6\n-----\n7|8|9\nآآآمممم سأختار '7' فيصبح اللوح هكذا\nX|2|3\n-----\n4|5|O\n-----\nX|8|9";}
+if(t.includes(7)){return "لقد إخترت '7' صار اللوح هكذا\nX|2|3\n-----\n4|5|6\n-----\nO|8|9\nآآآمممم سأختار '9' فيصبح اللوح هكذا\nX|2|3l\n-----\n4|5|6\n-----\nO|8|X";}
+if(t.includes(8)){return "لقد إخترت '8' صار اللوح هكذا\nX|2|3\n-----\n4|5|6\n-----\n7|O|9\nآآآمممم سأختار '7' فيصبح اللوح هكذا\n.X|2|3\n-----\n4|5|6\n-----\nX|O|9";}
+if(t.includes(9)){return "لقد إخترت '9' صار اللوح هكذا\nX|2|3\n-----\n4|5|6\n-----\n7|8|O\nآآآمممم سأختار '7' فيصبح اللوح هكذا\nX|2|3\n-----\n4|5|6\n-----\nX|8|O";}
+}
+if(wtiktak==2){if(t.includes(3)){txt.type="text";wtiktak=0;return"لقت إخترت '3' صار اللوح هكذا \n X|O|O \n-----\n4|5|6\n-----\nX|8|9\n سأختار '4' \n والفوز لي تمعن \n X|O|O\nX|...|...\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة";}if(t.includes(4)){wtiktak=3;return"لقد إخترت '4' صار اللوح هكذا \nX|O|3\n-----\nO|5|6\n-----\nX|8|9\nآآآمممم سأختار '9' فيصبح اللوح هكذا\nX|O|3\n-----\nO|5|6\n-----\nX|8|X"}if(t.includes(5)){txt.type="text";wtiktak=0;return"لقد إخترت '5' صار اللوح هكذا \nX|O|3\n-----\n4|O|6\n-----\nX|8|9\nسأختار '4' والفوز لي تمعن\nX|O|...\nX|O|...\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}if(t.includes(6)){txt.type="text";wtiktak=0;return"لقد إخترت '6' صار اللوح هكذا \nX|O|3\n-----\n4|5|O\n-----\nX|8|9\nسأختار '4' والفوز لي تمعن\nX|O|...\nX|...|O\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}if(t.includes(8)){txt.type="text";wtiktak=0;return"لقد إخترت '8' صار اللوح هكذا \nX|O|3\n-----\n4|5|6\n-----\nX|O|9\nسأختار '4' \n والفوز لي تمعن\nX|O|...\nX|...|...\nX|O|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}if(t.includes(9)){txt.type="text";wtiktak=0;return"لقد إخترت '9' صار اللوح هكذا \nX|O|3\n-----\n4|5|6\n-----\nX|8|O\nسأختار '4' والفوز لي تمعن\nX|O|...\nX|...|...\nX|...|Oأرسل 'إعادة المبارات' لإعادة اللعبة"}}
+if(wtiktak==3){if(t.includes(3)){txt.type="text";wtiktak=0;return"لقد إخترت '3' صار اللوح هكذا \nX|O|O\n-----\nO|5|6\n-----\nX|8|X\nسأختار '8' والفوز لي تمعن\nX|O|O\n-----\nO|...|...\n-----\nX|X|X\nأرسل 'إعادة المبارات' لإعادة اللعبة";}if(t.includes(5)){txt.type="text";wtiktak=0;return"لقد إخترت '5' صار اللوح هكذا \nX|O|3\n-----\nO|O|6\n-----\nX|8|X\nسأختار '8' والفوز لي تمعن\nX|O|...\n-----\nO|O|...\n-----\nX|X|X\nأرسل 'إعادة المبارات' لإعادة اللعبة";}if(t.includes(6)){txt.type="text";wtiktak=0;return"لقد إخترت '6' صار اللوح هكذا \nX|O|O\n-----\n4|5|O\n-----\nX|8|Xسأختار '8' والفوز لي تمعن\nX|O|O\n-----\n...|...|O\n-----\nX|X|X\nأرسل 'إعادة المبارات' لإعادة اللعبة";}if(t.includes(8)){txt.type="text";wtiktak=0;return"لقد إخترت '8' صار اللوح هكذا \nX|O|3\n-----\nO|5|6\n-----\nX|O|X\nسأختار '5' والفوز لي تمعن\nX|O|...\n-----\nO|X|...\n-----\nX|O|X\nأرسل 'إعادة المبارات' لإعادة اللعبة";}}
+if(wtiktak==4){
+if(t.includes(2)){txt.type="text";wtiktak=0;return"لقت إخترت '3' صار اللوح هكذا \n X|O|O \n-----\n4|5|6\n-----\nX|8|9\n سأختار '4' \n والفوز لي تمعن \n X|O|O\nX|...|...\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة";}
+if(t.includes(4)){wtiktak=5;return"لقد إخترت '4' صار اللوح هكذا \nX|2|O\n-----\nO|5|6\n-----\nX|8|9\nآآآمممم سأختار '9' فيصبح اللوح هكذا\nX|2|O\n-----\nO|5|6\n-----\nX|8|X"}
+if(t.includes(5)){txt.type="text";wtiktak=0;return"لقد إخترت '5' صار اللوح هكذا \nX|2|O\n-----\n4|O|6\n-----\nX|8|9\nسأختار '4' والفوز لي تمعن\nX|...|O\nX|O|...\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}
+if(t.includes(6)){txt.type="text";wtiktak=0;return"لقد إخترت '6' صار اللوح هكذا \nX|2|O\n-----\n4|5|O\n-----\nX|8|9\nسأختار '4' والفوز لي تمعن\nX|...|O\nX|...|O\nX|...|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}
+if(t.includes(8)){txt.type="text";wtiktak=0;return"لقد إخترت '8' صار اللوح هكذا \nX|2|O\n-----\n4|5|6\n-----\nX|O|9\nسأختار '4' \n والفوز لي تمعن\nX|...|O\nX|...|...\nX|O|...\nأرسل 'إعادة المبارات' لإعادة اللعبة"}
+if(t.includes(9)){txt.type="text";wtiktak=0;return"لقد إخترت '9' صار اللوح هكذا \nX|2|O\n-----\n4|5|6\n-----\nX|8|O\nسأختار '4' والفوز لي تمعن\nX|...|0\nX|...|...\nX|...|Oأرسل 'إعادة المبارات' لإعادة اللعبة"}
+}
+
+if(wtiktak==5){
+
+}
+// تعلم ردود
+if(t.includes("تعلم")){
+let parts = t.split("=");
+my[parts[0].replace("تعلم","").trim()] = parts[1].trim();
+return "تم التعلم 👍";
+}
+/*الرد على هل*/
+if(t.includes("هل")){
+if(t.includes("تعرف")){return "أنا لا أعرف";}
+if(t.includes("أنت")){
+if(t.includes("تحب")){return "أنا ذكاء إصتناعي لا أشعر";}
+if(t.includes("سعيد")){return "أنا ذكاء إصتناعي لا أشعر";}
+if(t.includes("حزين")){return "أنا ذكاء إصتناعي لا أشعر";}
+if(t.includes("غاضب")){return "أنا ذكاء إصتناعي لا أشعر";}
+if(t.includes("منزعج")){return "أنا ذكاء إصتناعي لا أشعر";}
+
+if(t.includes("حلاب")){return "مانحلب منغير ختك";}
+}
+}
+if(t.includes("ماهو")){return "ماهو أنا لا أعرفه";}
+if(t.includes("جأت لأسألك")){return "وهل تراني قابل للسؤال";}
+
+/*الرد على الكلام سوء*/if(t.includes("سأدفعه لك")){return"إدفعه لأختك تكفيك";}if(t.includes("أمك")){return "و أمك";}if(t.includes("أختك")){return "و أختك";}if(t.includes("زبي")){return "ضعه أسفلك";}if(t.includes("ترضعلي")){return "من مؤخرتك";}if(t.includes("حلاب")){return "مانحلب منغير ختك";}
+
+// استخدام التعلم
+for(let k in my){if(t.includes(k)) return my[k];}
+
+// ذكاء بسيط
+if(t.includes("أمح الذاكرة")||t.includes("إمسح الذاكرة")){localStorage.removeItem("remory");my={};return "تم مسح الذاكرة بنجاح";}
+
+
+// افتراضي
+let responses=[
+"البرومت الخاص بك رديء جدا",
+"ممكن توضح أكثر؟",
+"ها ماذا قلت"
+];
+
+return responses[Math.floor(Math.random()*responses.length)];
+}
+
+// حفظ الذاكرة
+function save(){localStorage.setItem("remory",JSON.stringify(my));}
+
+
+function add(msg,type){chat.innerHTML+="<div class='"+type+"'>"+msg+"</div>";}
+
+</script>
+
+</body>
+</html>
